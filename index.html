@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dragon Realm Spin — Simulasi Arcade Koin Virtual</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dragon-stage">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="crest">🐉</div>
+        <div>
+          <h1>DRAGON REALM SPIN</h1>
+          <p>Kuil Naga 5x3 · Efek kedalaman &amp; koin virtual hiburan</p>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button type="button" class="pill-btn gold" id="openTopupBtn">+ Isi Saldo</button>
+        <button type="button" class="pill-btn" id="musicBtn">🎵 Musik: ON</button>
+        <button type="button" class="pill-btn" id="soundBtn">🔊 Efek: ON</button>
+      </div>
+    </header>
+
+    <section class="hud-strip">
+      <div class="hud-box">
+        <small>SALDO KOIN VIRTUAL</small>
+        <strong class="gold" id="balanceVal">1.000</strong>
+      </div>
+      <div class="hud-box">
+        <small>MENANG TERAKHIR</small>
+        <strong class="mint" id="lastWinVal">0</strong>
+      </div>
+      <div class="hud-box">
+        <small>PENGALI STREAK</small>
+        <strong class="sky" id="multVal">1x</strong>
+      </div>
+      <div class="hud-box">
+        <small>FREE SPIN NAGA</small>
+        <strong class="amber" id="freeSpinsVal">0</strong>
+      </div>
+    </section>
+
+    <div class="banner-msg" id="bannerMsg">
+      🐉 Tekan SPIN untuk memanggil Naga Emas &amp; mencocokkan 3+ simbol beruntun di garis tengah!
+    </div>
+
+    <main class="reel-arena">
+      <canvas id="realmCanvas" width="820" height="340"></canvas>
+    </main>
+
+    <footer class="control-deck">
+      <div class="bet-group">
+        <button type="button" class="circle-btn" id="betMinus">−</button>
+        <div class="bet-info">
+          <small>TARUHAN KOIN</small>
+          <strong id="betVal">25</strong>
+        </div>
+        <button type="button" class="circle-btn" id="betPlus">+</button>
+      </div>
+
+      <div class="run-group">
+        <button type="button" class="auto-btn" id="autoBtn">AUTO: OFF</button>
+        <button type="button" class="spin-btn" id="spinBtn">SPIN</button>
+      </div>
+    </footer>
+
+    <section class="info-footer">
+      <div class="info-card">
+        <div class="card-title">HADIAH GARIS TENGAH (3x / 4x / 5x)</div>
+        <div class="legend-pills">
+          <span>🎋 1.5x/3x/6x</span>
+          <span>🪙 2.5x/5x/10x</span>
+          <span>🀄 4x/8x/16x</span>
+          <span>💠 6x/12x/25x</span>
+          <span>🐉 15x/30x/60x</span>
+          <span>🏮 3+ = +3 Free Spin</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="card-title">RIWAYAT PUTARAN</div>
+        <div class="history-box" id="historyBox">
+          Belum ada putaran. Tekan SPIN untuk memulai!
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Simulasi Isi Saldo via Rekening -->
+  <div class="modal-backdrop" id="topupModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>🏦 Isi Saldo Koin Virtual</h2>
+        <button type="button" class="close-btn" id="closeTopupBtn">&times;</button>
+      </div>
+      <p class="modal-note">
+        Simulasi pengisian koin virtual bergaya transfer rekening/VA untuk latihan &amp; hiburan. Tanpa uang asli.
+      </p>
+
+      <div class="field-group">
+        <label for="bankSelect">Pilih Rekening Simulasi</label>
+        <select class="bank-select" id="bankSelect">
+          <option value="BCA Simulasi">Bank Simulasi Nusantara (VA 8801)</option>
+          <option value="Mandiri Simulasi">Bank Simulasi Mandiri (VA 8802)</option>
+          <option value="BRI Simulasi">Bank Simulasi Rakyat (VA 8803)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Pilih Paket Koin Virtual</label>
+        <div class="pkg-grid" id="pkgGrid">
+          <button type="button" class="pkg-btn" data-coins="500">+500 Koin</button>
+          <button type="button" class="pkg-btn selected" data-coins="1000">+1.000 Koin</button>
+          <button type="button" class="pkg-btn" data-coins="2500">+2.500 Koin</button>
+          <button type="button" class="pkg-btn" data-coins="5000">+5.000 Koin</button>
+        </div>
+      </div>
+
+      <div class="va-box" id="vaInfo">
+        No. Rekening Simulasi: <strong>8801-0926-1201-77</strong> · Status: Siap Konfirmasi
+      </div>
+
+      <button type="button" class="confirm-topup-btn" id="confirmTopupBtn">
+        Konfirmasi Isi Saldo (+1.000 Koin)
+      </button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
